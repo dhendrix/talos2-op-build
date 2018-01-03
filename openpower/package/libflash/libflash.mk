@@ -4,14 +4,9 @@
 #
 ################################################################################
 
-LIBFLASH_VERSION = $(call qstrip,$(BR2_SKIBOOT_VERSION))
-
-ifeq ($(BR2_SKIBOOT_CUSTOM_GIT),y)
-LIBFLASH_SITE = $(call qstrip,$(BR2_SKIBOOT_CUSTOM_REPO_URL))
+LIBFLASH_VERSION = v6.2
+LIBFLASH_SITE = https://scm.raptorcs.com/scm/git/talos-skiboot
 LIBFLASH_SITE_METHOD = git
-else
-LIBFLASH_SITE = $(call github,open-power,skiboot,$(LIBFLASH_VERSION))
-endif
 
 LIBFLASH_INSTALL_STAGING = YES
 LIBFLASH_INSTALL_TARGET = YES
