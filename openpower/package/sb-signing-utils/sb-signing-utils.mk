@@ -4,7 +4,7 @@
 #
 ################################################################################
 
-SB_SIGNING_UTILS_SITE ?= https://scm.raptorcs.com/scm/git/sb-signing-utils
+SB_SIGNING_UTILS_SITE ?= https://gitlab.raptorengineering.com/openpower-firmware/common-cpu-ibm-power9/sb-signing-utils
 SB_SIGNING_UTILS_SITE_METHOD = git
 
 SB_SIGNING_UTILS_LICENSE = Apache-2.0

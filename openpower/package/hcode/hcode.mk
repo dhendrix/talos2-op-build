@@ -5,7 +5,7 @@
 ################################################################################
 
 HCODE_VERSION ?= 33d1676fd0eb0d2d5d8c91abcb9adb52d3130a48
-HCODE_SITE ?= https://scm.raptorcs.com/scm/git/talos-hcode
+HCODE_SITE ?= https://gitlab.raptorengineering.com/openpower-firmware/common-cpu-ibm-power9/hcode
 HCODE_SITE_METHOD = git
 
 HCODE_LICENSE = Apache-2.0

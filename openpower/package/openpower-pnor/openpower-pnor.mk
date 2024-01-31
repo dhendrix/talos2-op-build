@@ -5,7 +5,7 @@
 ################################################################################
 
 OPENPOWER_PNOR_VERSION ?= 06cd438e98b89d1b28b3cbfcdf6a880e9c02621f
-OPENPOWER_PNOR_SITE ?= https://scm.raptorcs.com/scm/git/pnor
+OPENPOWER_PNOR_SITE ?= https://gitlab.raptorengineering.com/openpower-firmware/common-cpu-ibm-power9/pnor
 OPENPOWER_PNOR_SITE_METHOD = git
 
 OPENPOWER_PNOR_LICENSE = Apache-2.0

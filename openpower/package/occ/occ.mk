@@ -8,7 +8,7 @@ OCC_VERSION = $(call qstrip,$(BR2_OCC_VERSION))
 OCC_SITE = $(call github,open-power,occ,$(OCC_VERSION))
 
 OCC_VERSION ?= $(if $(BR2_OPENPOWER_POWER9),$(OCC_VERSION_BRANCH_MASTER),$(OCC_VERSION_BRANCH_MASTER_P8))
-OCC_SITE = https://scm.raptorcs.com/scm/git/talos-occ
+OCC_SITE = https://gitlab.raptorengineering.com/openpower-firmware/common-cpu-ibm-power9/occ
 OCC_SITE_METHOD = git
 OCC_LICENSE = Apache-2.0
 

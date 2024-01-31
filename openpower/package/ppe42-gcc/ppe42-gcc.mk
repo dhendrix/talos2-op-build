@@ -5,7 +5,7 @@
 ################################################################################
 
 PPE42_GCC_VERSION ?= c13849780c80d1ed466efbeaabcc663fe48cd87d
-PPE42_GCC_SITE ?= https://scm.raptorcs.com/scm/git/ppe42-gcc
+PPE42_GCC_SITE ?= https://gitlab.raptorengineering.com/openpower-firmware/common-cpu-ibm-power9/ppe42-gcc
 PPE42_GCC_SITE_METHOD = git
 PPE42_GCC_LICENSE = GPLv3+
 
