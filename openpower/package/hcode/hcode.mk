@@ -4,7 +4,7 @@
 #
 ################################################################################
 
-HCODE_VERSION ?= 33d1676fd0eb0d2d5d8c91abcb9adb52d3130a48
+HCODE_VERSION ?= 9b705d0ea0ab332bf4a060478157beaece661134
 HCODE_SITE ?= https://gitlab.raptorengineering.com/openpower-firmware/common-cpu-ibm-power9/hcode
 HCODE_SITE_METHOD = git
 
