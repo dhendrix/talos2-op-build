@@ -13,11 +13,11 @@ index 92accf2ddc08..18dcc81a67e4 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -2,7 +2,7 @@
- VERSION = 5
- PATCHLEVEL = 10
- SUBLEVEL = 197
+ VERSION = 6
+ PATCHLEVEL = 6
+ SUBLEVEL = 16
 -EXTRAVERSION =
 +EXTRAVERSION = -openpower1
- NAME = Dare mighty things
+ NAME = Hurr durr I'ma ninja sloth
  
  # *DOCUMENTATION*

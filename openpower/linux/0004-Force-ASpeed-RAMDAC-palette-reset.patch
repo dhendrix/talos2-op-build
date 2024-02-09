@@ -14,7 +14,7 @@ index 8124eaa92ed3..c44797598760 100644
 @@ -35,7 +35,7 @@
  #include "ast_drv.h"
  
- int ast_modeset = -1;
+ static int ast_modeset = -1;
 -int ast_resetpalette = -1;
 +int ast_resetpalette = 1;
  

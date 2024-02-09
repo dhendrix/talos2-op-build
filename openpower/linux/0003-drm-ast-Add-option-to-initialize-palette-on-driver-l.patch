@@ -1,7 +1,7 @@
-From a49816b1a3e8ddcaea4460ca64eda1ad47e2fe58 Mon Sep 17 00:00:00 2001
-From: Raptor Engineering Development Team <support@raptorengineering.com>
-Date: Fri, 2 Feb 2018 07:50:55 -0600
-Subject: drm/ast: Add option to initialize palette on driver load
+From 39017ede41e6286e232c18cdf8b6b600dd751696 Mon Sep 17 00:00:00 2001
+From: Timothy Pearson <tpearson@raptorengineering.com>
+Date: Fri, 9 Feb 2024 16:22:29 -0600
+Subject: [PATCH] drm/ast: Add option to initialize palette on driver load
 
 Non-x86 systems, such as OpenPOWER and ARM machines, do not execute the ASPEED-
 provided option ROM on system start.  As a result, the VGA palette registers
@@ -22,20 +22,20 @@ Signed-off-by: Timothy Pearson <tpearson@raptorengineering.com>
  4 files changed, 26 insertions(+), 14 deletions(-)
 
 diff --git a/drivers/gpu/drm/ast/ast_drv.c b/drivers/gpu/drm/ast/ast_drv.c
-index 69dab82a3771..8124eaa92ed3 100644
+index e1224ef4ad83..d46dc88ccbe9 100644
 --- a/drivers/gpu/drm/ast/ast_drv.c
 +++ b/drivers/gpu/drm/ast/ast_drv.c
 @@ -1,5 +1,6 @@
  /*
   * Copyright 2012 Red Hat Inc.
-+ * Copyright 2018 Raptor Engineering, LLC.
++ * Copyright 2024 Raptor Engineering, LLC.
   *
   * Permission is hereby granted, free of charge, to any person obtaining a
   * copy of this software and associated documentation files (the
-@@ -34,9 +35,12 @@
+@@ -40,9 +41,12 @@
  #include "ast_drv.h"
  
- int ast_modeset = -1;
+ static int ast_modeset = -1;
 +int ast_resetpalette = -1;
  
  MODULE_PARM_DESC(modeset, "Disable/Enable modesetting");
@@ -43,17 +43,17 @@ index 69dab82a3771..8124eaa92ed3 100644
  module_param_named(modeset, ast_modeset, int, 0400);
 +module_param_named(resetpalette, ast_resetpalette, int, 0400);
  
- #define PCI_VENDOR_ASPEED 0x1a03
- 
+ /*
+  * DRM driver
 diff --git a/drivers/gpu/drm/ast/ast_drv.h b/drivers/gpu/drm/ast/ast_drv.h
-index e6c4cd3dc50e..5e834e466b65 100644
+index f7053f2972bb..61b6ae0dfbf3 100644
 --- a/drivers/gpu/drm/ast/ast_drv.h
 +++ b/drivers/gpu/drm/ast/ast_drv.h
-@@ -383,6 +383,20 @@ static inline int ast_bo_reserve(struct ast_bo *bo, bool no_wait)
- 	return 0;
+@@ -340,6 +340,20 @@ static inline void ast_set_index_reg_mask(struct ast_device *ast, u32 base, u8 i
+ 	ast_set_index_reg(ast, base, index, tmp);
  }
  
-+static inline void ast_load_palette_index(struct ast_private *ast,
++static inline void ast_load_palette_index(struct ast_device *ast,
 +				     u8 index, u8 red, u8 green,
 +				     u8 blue)
 +{
@@ -67,57 +67,56 @@ index e6c4cd3dc50e..5e834e466b65 100644
 +	ast_io_read8(ast, AST_IO_SEQ_PORT);
 +}
 +
- static inline void ast_bo_unreserve(struct ast_bo *bo)
- {
- 	ttm_bo_unreserve(&bo->bo);
+ #define AST_VIDMEM_SIZE_8M    0x00800000
+ #define AST_VIDMEM_SIZE_16M   0x01000000
+ #define AST_VIDMEM_SIZE_32M   0x02000000
 diff --git a/drivers/gpu/drm/ast/ast_main.c b/drivers/gpu/drm/ast/ast_main.c
-index dac355812adc..f13329b9a14d 100644
+index dae365ed3969..ada259761b0e 100644
 --- a/drivers/gpu/drm/ast/ast_main.c
 +++ b/drivers/gpu/drm/ast/ast_main.c
 @@ -1,5 +1,6 @@
  /*
   * Copyright 2012 Red Hat Inc.
-+ * Copyright 2018 Raptor Engineering, LLC.
++ * Copyright 2024 Raptor Engineering, LLC.
   *
   * Permission is hereby granted, free of charge, to any person obtaining a
   * copy of this software and associated documentation files (the
-@@ -32,6 +33,8 @@
- #include <drm/drm_fb_helper.h>
- #include <drm/drm_crtc_helper.h>
+@@ -35,6 +36,8 @@
+ 
+ #include "ast_drv.h"
  
 +extern int ast_resetpalette;
 +
- void ast_set_index_reg_mask(struct ast_private *ast,
- 			    uint32_t base, uint8_t index,
- 			    uint8_t mask, uint8_t val)
-@@ -483,6 +486,7 @@ int ast_driver_load(struct drm_device *dev, unsigned long flags)
- 	struct ast_private *ast;
- 	bool need_post;
+ static bool ast_is_vga_enabled(struct drm_device *dev)
+ {
+ 	struct ast_device *ast = to_ast_device(dev);
+@@ -432,6 +435,7 @@ struct ast_device *ast_device_create(const struct drm_driver *drv,
+ 	struct ast_device *ast;
+ 	bool need_post = false;
  	int ret = 0;
 +	int index = 0;
  
- 	ast = kzalloc(sizeof(struct ast_private), GFP_KERNEL);
- 	if (!ast)
-@@ -565,6 +569,10 @@ int ast_driver_load(struct drm_device *dev, unsigned long flags)
+ 	ast = devm_drm_dev_alloc(&pdev->dev, drv, struct ast_device, base);
+ 	if (IS_ERR(ast))
+@@ -517,5 +521,9 @@ struct ast_device *ast_device_create(const struct drm_driver *drv,
  	if (ret)
- 		goto out_free;
+ 		return ERR_PTR(ret);
  
 +	if (ast_resetpalette == 1)
 +		for (index = 0x00; index < 0x100; index++)
 +			ast_load_palette_index(ast, index, index, index, index);
 +
- 	return 0;
- out_free:
- 	kfree(ast);
+ 	return ast;
+ }
 diff --git a/drivers/gpu/drm/ast/ast_mode.c b/drivers/gpu/drm/ast/ast_mode.c
-index 9555a3542022..9afc4d53bd60 100644
+index 3de0f457fff6..81bed5eeb87b 100644
 --- a/drivers/gpu/drm/ast/ast_mode.c
 +++ b/drivers/gpu/drm/ast/ast_mode.c
-@@ -46,20 +46,6 @@ static int ast_cursor_set(struct drm_crtc *crtc,
- static int ast_cursor_move(struct drm_crtc *crtc,
- 			   int x, int y);
+@@ -51,20 +51,6 @@
  
--static inline void ast_load_palette_index(struct ast_private *ast,
+ #define AST_LUT_SIZE 256
+ 
+-static inline void ast_load_palette_index(struct ast_device *ast,
 -				     u8 index, u8 red, u8 green,
 -				     u8 blue)
 -{
@@ -131,8 +130,9 @@ index 9555a3542022..9afc4d53bd60 100644
 -	ast_io_read8(ast, AST_IO_SEQ_PORT);
 -}
 -
- static void ast_crtc_load_lut(struct drm_crtc *crtc)
+ static void ast_crtc_set_gamma_linear(struct ast_device *ast,
+ 				      const struct drm_format_info *format)
  {
- 	struct ast_private *ast = crtc->dev->dev_private;
 -- 
-2.15.1
+2.39.2
+
