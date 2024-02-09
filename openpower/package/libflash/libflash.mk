@@ -4,7 +4,7 @@
 #
 ################################################################################
 
-LIBFLASH_VERSION = v6.2
+LIBFLASH_VERSION = ecb1dc7cab58de1261ebf8708b5e99113724e3f7
 LIBFLASH_SITE = https://gitlab.raptorengineering.com/openpower-firmware/talos-skiboot
 LIBFLASH_SITE_METHOD = git
 
