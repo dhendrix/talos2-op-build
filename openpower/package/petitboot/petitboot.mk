@@ -4,7 +4,7 @@
 #
 ################################################################################
 
-PETITBOOT_VERSION = 0ed84c01b6eaee98bd44cf0892982bbd059c75d1
+PETITBOOT_VERSION = 695b1d97d09c6c73bfbc8008d79415333e3a3aa1
 PETITBOOT_SITE ?= https://gitlab.raptorengineering.com/openpower-firmware/common-cpu-ibm-power9/petitboot
 PETITBOOT_SITE_METHOD = git
 PETITBOOT_DEPENDENCIES = ncurses udev host-bison host-flex lvm2
