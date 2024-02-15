@@ -4,7 +4,7 @@
 #
 ################################################################################
 
-SBE_VERSION ?= 86ae83c5d6a45b3eb616af87adf081f0216fae08
+SBE_VERSION ?= f5dcee93d8016d8012379e812b3f82b80f568ead
 SBE_SITE ?= https://gitlab.raptorengineering.com/openpower-firmware/common-cpu-ibm-power9/sbe
 SBE_SITE_METHOD = git
 
