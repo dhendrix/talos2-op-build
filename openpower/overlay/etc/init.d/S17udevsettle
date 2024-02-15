@@ -1,7 +1,6 @@
 #!/bin/sh
 case "$1" in
     start)
-        /sbin/signal_linux_start_complete
         udevadm settle --timeout=30 || echo "udevadm settle failed"
 	;;
     *)
