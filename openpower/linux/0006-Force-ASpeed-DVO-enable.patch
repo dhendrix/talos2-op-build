@@ -1,0 +1,28 @@
+diff --git a/drivers/gpu/drm/ast/ast_main.c b/drivers/gpu/drm/ast/ast_main.c
+index ada259761b0e..e60f68923b60 100644
+--- a/drivers/gpu/drm/ast/ast_main.c
++++ b/drivers/gpu/drm/ast/ast_main.c
+@@ -251,18 +251,12 @@ static void ast_detect_tx_chip(struct ast_device *ast, bool need_post)
+ 	ast->tx_chip_types |= AST_TX_NONE_BIT;
+ 
+ 	/*
+-	 * VGACRA3 Enhanced Color Mode Register, check if DVO is already
+-	 * enabled, in that case, assume we have a SIL164 TMDS transmitter
+-	 *
+-	 * Don't make that assumption if we the chip wasn't enabled and
+-	 * is at power-on reset, otherwise we'll incorrectly "detect" a
+-	 * SIL164 when there is none.
++	 * VGACRA3 Enhanced Color Mode Register, unconditionally enable
++	 * DVO output on Blackbird systems and set SIL164 chip type as
++	 * interim solution pending proper ITE driver.
+ 	 */
+-	if (!need_post) {
+-		jreg = ast_get_index_reg_mask(ast, AST_IO_CRTC_PORT, 0xa3, 0xff);
+-		if (jreg & 0x80)
+-			ast->tx_chip_types = AST_TX_SIL164_BIT;
+-	}
++	ast_set_index_reg_mask(ast, AST_IO_CRTC_PORT, 0xa3, 0xff, 0x80);
++	ast->tx_chip_types = AST_TX_SIL164_BIT;
+ 
+ 	if (IS_AST_GEN4(ast) || IS_AST_GEN5(ast) || IS_AST_GEN6(ast)) {
+ 		/*
