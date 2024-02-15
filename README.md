@@ -33,8 +33,7 @@ cd op-build
 ```
 
 There are also default configurations for other platforms in
-`openpower/configs/`. Current POWER9 platforms include Witherspoon,
-Boston (p9dsu), Romulus, and Zaius.
+`openpower/configs/`. Current POWER9 platforms include Blackbird and Talos II.
 
 Buildroot/op-build supports both native and cross-compilation - it will
 automatically download and build an appropriate toolchain as part of the build
@@ -46,12 +45,9 @@ a handful of other packages (see below).
 
 ### Dependencies for 64-bit little endian Debian systems
 
-1. Install Ubuntu 22.04 or Debian 12 (x86_64 or ppc64le).
-2. Enable Universe (Ubuntu only):
+1. Install Debian 12 ppc64le.
 
-        sudo apt-get install software-properties-common
-        sudo add-apt-repository universe
-3. Install the packages necessary for the build:
+2. Install the packages necessary for the build:
 
         sudo apt-get install cscope universal-ctags libz-dev libexpat-dev \
           python2 python-is-python3 language-pack-en texinfo gawk cpio xxd \
