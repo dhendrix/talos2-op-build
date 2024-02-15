@@ -1,5 +1,9 @@
 #!/bin/sh
 
+# Deregister USB controllers to work around TI bug
+rmmod xhci_pci || true
+rmmod xhci_hcd || true
+
 /usr/sbin/kexec -f -e
 
 while :
