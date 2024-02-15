@@ -1,15 +1,21 @@
 #!/bin/sh
 #
-# Copyright © 2018 Raptor Engineering, LLC
+# Copyright © 2018-2024 Raptor Engineering, LLC
 # Released under the GNU GPL v3
 
 set +e
 
+# FIXME
+# Work around squashfs data corruption issues triggered by allowing amdgpu to try to load firmware directly from the mounted squashfs mtdblock device
+# Debug and remove the extra buffering (rsync) operation when fixed
+
 logger "Mounting boot kernel firmware partition"
+mkdir -p /lib/firmware.bootkernfw
 mkdir -p /lib/firmware
 /sbin/modprobe powernv_flash 2>&1 | logger
 /sbin/modprobe mtdblock 2>&1 | logger
-/bin/mount -t squashfs -o ro $(cat /proc/mtd | grep BOOTKERNFW | awk '{print "/dev/"$1}' | sed 's/://g' | sed 's/mtd/mtdblock/g') /lib/firmware 2>&1 | logger
+/bin/mount -t squashfs -o ro $(cat /proc/mtd | grep BOOTKERNFW | awk '{print "/dev/"$1}' | sed 's/://g' | sed 's/mtd/mtdblock/g') /lib/firmware.bootkernfw 2>&1 | logger
+rsync -aHX /lib/firmware.bootkernfw/* /lib/firmware/
 logger "Firmware partition contents:"
 ls -lR /lib/firmware | logger
 
