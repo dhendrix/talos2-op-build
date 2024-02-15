@@ -4,7 +4,7 @@
 #
 ################################################################################
 
-PPE42_BINUTILS_VERSION ?= ded0eff199fa1d9bd8be5a78935e8f023a2c5fad
+PPE42_BINUTILS_VERSION ?= 25522297913816184a215061060722aab86e47ff
 PPE42_BINUTILS_SITE ?= https://gitlab.raptorengineering.com/openpower-firmware/common-cpu-ibm-power9/ppe42-binutils
 PPE42_BINUTILS_SITE_METHOD = git
 PPE42_BINUTILS_LICENSE = GPLv3+
