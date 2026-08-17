@@ -15,7 +15,9 @@ export BR2_EXTERNAL=${__PWD}/openpower
 if [ -z "${BR2_DL_DIR-}" ]; then export BR2_DL_DIR=${__PWD}/dl; fi
 
 export LANG=en_US.UTF-8
+export PERL5LIB=/home/user/perl5/lib/perl5
+unset PERL_MM_OPT
 
 op-build () {
-    make --directory=${__PWD}/buildroot O=${__PWD}/output $@
+    (unset PERL_MM_OPT; exec make --directory=${__PWD}/buildroot O=${__PWD}/output "$@")
 }
