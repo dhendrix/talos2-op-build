@@ -100,7 +100,7 @@ endif
 define OPENPOWER_PNOR_INSTALL_IMAGES_CMDS
         mkdir -p $(OPENPOWER_PNOR_SCRATCH_DIR)
 
-        $(TARGET_MAKE_ENV) $(@D)/update_image.pl \
+        PERL5LIB=/home/user/perl5/lib/perl5 $(TARGET_MAKE_ENV) $(@D)/update_image.pl \
             -release  $(OPENPOWER_RELEASE) \
             -op_target_dir $(HOSTBOOT_IMAGE_DIR) \
             -hb_image_dir $(HOSTBOOT_IMAGE_DIR) \
@@ -134,7 +134,7 @@ define OPENPOWER_PNOR_INSTALL_IMAGES_CMDS
             $(XZ_ARG) $(KEY_TRANSITION_ARG) $(SIGN_MODE_ARG) \
 
         mkdir -p $(STAGING_DIR)/pnor/
-        $(TARGET_MAKE_ENV) $(@D)/create_pnor_image.pl \
+        PERL5LIB=/home/user/perl5/lib/perl5 $(TARGET_MAKE_ENV) $(@D)/create_pnor_image.pl \
             -release $(OPENPOWER_RELEASE) \
             -xml_layout_file $(@D)/"$(OPENPOWER_RELEASE)"Layouts/$(BR2_OPENPOWER_PNOR_XML_LAYOUT_FILENAME) \
             -pnor_filename $(STAGING_DIR)/pnor/$(BR2_OPENPOWER_PNOR_FILENAME) \
