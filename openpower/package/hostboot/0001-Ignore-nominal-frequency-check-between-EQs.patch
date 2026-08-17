@@ -1,0 +1,36 @@
+From 516ef0644976c4044c7b95d5cfce17946c28ef7e Mon Sep 17 00:00:00 2001
+From: David Hendricks <david.hendricks@gmail.com>
+Date: Sat, 12 Jun 2021 22:43:03 -0700
+Subject: [PATCH] Ignore nominal frequency check between EQs
+
+This allows the use of CPUs with similar characteristics, except for
+nominal frequency and core count, to be used in the same system.
+
+Tested on Talos II with 02CY489 and 02CY227 Sforza CPUs.
+---
+ src/usr/isteps/istep06/call_host_voltage_config.C | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/usr/isteps/istep06/call_host_voltage_config.C b/src/usr/isteps/istep06/call_host_voltage_config.C
+index 5e7b0eb944..323ae9bef5 100644
+--- a/src/usr/isteps/istep06/call_host_voltage_config.C
++++ b/src/usr/isteps/istep06/call_host_voltage_config.C
+@@ -464,6 +464,7 @@ void* call_host_voltage_config( void *io_pArgs )
+                 {
+                     // save it to variable and compare against other nomFreq
+                     // All of the buckets should report the same Nominal frequency
++#if 0
+                     if( l_nominalFreq != l_voltageData.nomFreq )
+                     {
+                         TRACFCOMP( ISTEPS_TRACE::g_trac_isteps_trace,
+@@ -501,6 +502,7 @@ void* call_host_voltage_config( void *io_pArgs )
+ 
+                         continue;
+                     }
++#endif
+ 
+                     // All of the buckets should report the same Sort Power
+                     if( (l_powerModeNom != l_voltageData.SortPowerNorm) ||
+-- 
+2.55.0
+
