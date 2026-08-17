@@ -14,8 +14,15 @@ SBE_DEPENDENCIES = host-ppe42-toolchain hcode
 SBE_INSTALL_IMAGES = YES
 SBE_INSTALL_TARGET = NO
 
+SBE_POST_PATCH_HOOKS += SBE_FIX_PYTHON2_SHEBANG
+
+define SBE_FIX_PYTHON2_SHEBANG
+	$(call MESSAGE,"Fixing python2 shebangs in SBE source...")
+	find $(@D)/src/build $(@D)/src/boot -name "*.py" -exec sed -i 's|#!/usr/bin/python2|#!/usr/bin/env python2|' {} +
+endef
+
 define SBE_BUILD_CMDS
-	SBE_COMMIT_ID=$(SBE_VERSION) $(HOST_MAKE_ENV) $(MAKE) -C $(@D) \
+	SBE_COMMIT_ID=$(SBE_VERSION) PERL5LIB=/home/user/perl5/lib/perl5 $(HOST_MAKE_ENV) $(MAKE) -C $(@D) \
                 LD_LIBRARY_PATH=$(HOST_DIR)/usr/lib \
 		CROSS_COMPILER_PATH=$(PPE42_GCC_BIN) \
 		all
