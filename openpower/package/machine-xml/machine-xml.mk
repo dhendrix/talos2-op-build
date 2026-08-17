@@ -43,9 +43,10 @@ MACHINE_XML_TARGET_TYPES_OPENPOWER_XML = $(MRW_HB_TOOLS)/target_types_openpower.
 endif
 
 define MACHINE_XML_FILTER_UNWANTED_ATTRIBUTES
+        export PERL5LIB=/home/user/perl5/lib/perl5
        chmod +x $(MRW_HB_TOOLS)/filter_out_unwanted_attributes.pl
 
-       $(MRW_HB_TOOLS)/filter_out_unwanted_attributes.pl \
+       perl -I/home/user/perl5/lib/perl5 $(MRW_HB_TOOLS)/filter_out_unwanted_attributes.pl \
             --tgt-xml $(MRW_HB_TOOLS)/target_types_merged.xml \
             --tgt-xml $(MRW_HB_TOOLS)/target_types_hb.xml \
             --tgt-xml $(MRW_HB_TOOLS)/target_types_oppowervm.xml \
@@ -56,12 +57,13 @@ define MACHINE_XML_FILTER_UNWANTED_ATTRIBUTES
 endef
 
 define MACHINE_XML_BUILD_CMDS
+        export PERL5LIB=/home/user/perl5/lib/perl5
         # copy the machine xml where the common lives
         bash -c 'mkdir -p $(MRW_SCRATCH) && cp -r $(@D)/* $(MRW_SCRATCH)'
 
         # generate the system mrw xml
-        perl -I $(MRW_HB_TOOLS) \
-        $(MRW_HB_TOOLS)/processMrw.pl -x $(MRW_SCRATCH)/$(BR2_OPENPOWER_MACHINE_XML_FILENAME)
+
+        perl -I/home/user/perl5/lib/perl5 -I$(MRW_HB_TOOLS) $(MRW_HB_TOOLS)/processMrw.pl -x $(MRW_SCRATCH)/$(BR2_OPENPOWER_MACHINE_XML_FILENAME)
 
 	$(if $(BR2_OPENPOWER_MACHINE_XML_FILTER_UNWANTED_ATTRIBUTES), $(call MACHINE_XML_FILTER_UNWANTED_ATTRIBUTES))
 
@@ -78,7 +80,7 @@ define MACHINE_XML_BUILD_CMDS
             $(MRW_SCRATCH)/$(BR2_OPENPOWER_MRW_XML_FILENAME) > $(MRW_HB_TOOLS)/temporary_hb.hb.xml;
 
         # creating the targeting binary
-        $(MRW_HB_TOOLS)/xmltohb.pl  \
+        perl -I/home/user/perl5/lib/perl5 $(MRW_HB_TOOLS)/xmltohb.pl  \
             --hb-xml-file=$(MRW_HB_TOOLS)/temporary_hb.hb.xml \
             --fapi-attributes-xml-file=$(MRW_HB_TOOLS)/fapiattrs.xml \
             --src-output-dir=$(MRW_HB_TOOLS)/ \
@@ -109,7 +111,7 @@ define MACHINE_XML_BUILD_CMDS
         fi
 
         if [ -d $(MRW_SCRATCH)/memd_binaries ]; then \
-            $(MRW_HB_TOOLS)/memd_creation.pl -memd_dir $(MRW_SCRATCH)/memd_binaries -memd_output $(MRW_SCRATCH)/memd_output.dat; \
+            perl -I/home/user/perl5/lib/perl5 $(MRW_HB_TOOLS)/memd_creation.pl -memd_dir $(MRW_SCRATCH)/memd_binaries -memd_output $(MRW_SCRATCH)/memd_output.dat; \
         fi
 
 endef
