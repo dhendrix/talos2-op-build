@@ -1,0 +1,13 @@
+--- src/occ_405/incl/common_types.h	2026-08-11 22:36:11.505803718 -0700
++++ src/occ_405/incl/common_types.h	2026-08-11 22:36:11.521092848 -0700
+@@ -44,8 +44,8 @@
+ typedef int           INT;
+ typedef void          VOID;
+ 
+-// Skip this typedef in x86 environment
+-#if !defined(OCC_X86_PARSER) && !defined(__cplusplus)
++// Skip this typedef in x86 environment or when bool is already a C99+ keyword
++#if !defined(OCC_X86_PARSER) && !defined(__cplusplus) && (__STDC_VERSION__ < 199901L)
+ typedef uint8_t       bool;
+ #endif
+ 

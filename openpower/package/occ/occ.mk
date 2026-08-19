@@ -31,31 +31,27 @@ OCC_TARGET_CROSS = $(TARGET_CROSS)
 OCC_DEPENDENCIES += host-binutils
 endif
 
-define OCC_PRE_BUILD
-	if [ -d $(@D)/src ] && [ -d $(PKGDIR)/patches ]; then \
+define OCC_APPLY_LOCAL_PATCHES
+	if [ -d $(@D)/src ] && [ -d $(PKGDIR)/patches ] && [ ! -f $(@D)/.occ-local-patches-applied ]; then \
 		for patch in $(PKGDIR)/patches/*.patch; do \
 			if [ -f "$$patch" ]; then \
 				echo "Applying OCC patch: $$patch"; \
-				cd $(@D)/src && patch -p1 < "$$patch" || exit 1; \
+				(cd $(@D) && patch -p0 < "$$patch") || exit 1; \
 			fi; \
 		done; \
+		touch $(@D)/.occ-local-patches-applied; \
 	fi
 endef
+OCC_PRE_BUILD_HOOKS += OCC_APPLY_LOCAL_PATCHES
 
 define OCC_BUILD_CMDS
-	if [ -d $(@D)/src ] && [ -d /home/user/src/op-build-talos2/openpower/package/occ/patches ]; then \
-		for patch in /home/user/src/op-build-talos2/openpower/package/occ/patches/*.patch; do \
-			if [ -f "$$patch" ]; then \
-				echo "Applying OCC patch: $$patch"; \
-				cd $(@D) && patch -p0 < "$$patch" || exit 1; \
-			fi; \
-		done; \
-	fi
 	if [ "$(BR2_OCC_GPU_BIN_BUILD)" == "y"  ]; then \
 	    cd $(@D)/src && \
+            make PPE_TOOL_PATH=$(PPE42_GCC_BIN) OCC_OP_BUILD=1 CROSS_PREFIX=$(OCC_TARGET_CROSS) LD_LIBRARY_PATH=$(HOST_DIR)/usr/lib GPE1_BIN_IMAGE_PATH=$(STAGING_DIR)/hostboot_binaries/ OPOCC_GPU_SUPPORT=0 ppetools && \
             make PPE_TOOL_PATH=$(PPE42_GCC_BIN) OCC_OP_BUILD=1 CROSS_PREFIX=$(OCC_TARGET_CROSS) LD_LIBRARY_PATH=$(HOST_DIR)/usr/lib GPE1_BIN_IMAGE_PATH=$(STAGING_DIR)/hostboot_binaries/ OPOCC_GPU_SUPPORT=0 all; \
 	else \
             cd $(@D)/src && \
+            make PPE_TOOL_PATH=$(PPE42_GCC_BIN) OCC_OP_BUILD=1 CROSS_PREFIX=$(OCC_TARGET_CROSS) LD_LIBRARY_PATH=$(HOST_DIR)/usr/lib ppetools && \
             make PPE_TOOL_PATH=$(PPE42_GCC_BIN) OCC_OP_BUILD=1 CROSS_PREFIX=$(OCC_TARGET_CROSS) LD_LIBRARY_PATH=$(HOST_DIR)/usr/lib all; \
 	fi;
 endef

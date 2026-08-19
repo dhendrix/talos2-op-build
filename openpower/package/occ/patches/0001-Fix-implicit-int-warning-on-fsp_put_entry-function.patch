@@ -1,0 +1,11 @@
+--- src/ppe/tools/ppetracepp/ppe2fsp.c	2026-08-11 22:36:11.508179146 -0700
++++ src/ppe/tools/ppetracepp/ppe2fsp.c	2026-08-11 22:36:11.518981237 -0700
+@@ -79,7 +79,7 @@
+ }
+ 
+ //Writes an fsp trace entry to the fsp trace buffer
+-fsp_put_entry(trace_buf_head_t* tb, largest_fsp_entry_t* fte, size_t entry_size, uint32_t bytes_left)
++void fsp_put_entry(trace_buf_head_t* tb, largest_fsp_entry_t* fte, size_t entry_size, uint32_t bytes_left)
+ {
+     char*       buffer = ((char*)tb) + sizeof(trace_buf_head_t);
+     char*       tb_start;
